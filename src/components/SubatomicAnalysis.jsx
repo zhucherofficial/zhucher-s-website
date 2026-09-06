@@ -8,7 +8,7 @@ import unetSummary from '../assets/project-media/subatomic/original-unet-total-p
 import eventMap from '../assets/project-media/subatomic/event-0-rapidity-phi.webp'
 import unetEvent from '../assets/project-media/subatomic/unet-total-pt-event-0.png'
 import './SubatomicAnalysis.css'
-import { AssetImage } from './AssetImage'
+import { ZoomableImage } from './ZoomableImage'
 
 const formulas = [
   {
@@ -41,7 +41,7 @@ function OriginalResultFigure({ src, alt, title, description, source }) {
   return (
     <figure className="subatomic-result-figure">
       <div className="subatomic-result-figure__media">
-        <AssetImage src={src} alt={alt} />
+        <ZoomableImage src={src} alt={alt} title={title} caption={description} source={source} />
       </div>
       <figcaption>
         <strong>{title}</strong>
@@ -94,11 +94,11 @@ export function SubatomicAnalysis() {
 
         <div className="subatomic-analysis__evidence-grid">
           <figure>
-            <AssetImage src={eventMap} alt="Signal-only Pythia event in rapidity and azimuth, weighted by transverse momentum" />
+            <ZoomableImage src={eventMap} alt="Signal-only Pythia event in rapidity and azimuth, weighted by transverse momentum" />
             <figcaption><strong>EVENT 0 / SIGNAL GEOMETRY</strong><span>Rapidity x azimuth map before the thermal overlay. The concentrated deposits define the structure the reconstruction must preserve.</span></figcaption>
           </figure>
           <figure className="subatomic-analysis__evidence-wide">
-            <AssetImage src={unetEvent} alt="U-Net total transverse momentum channel showing input, prediction, truth, and residual" />
+            <ZoomableImage src={unetEvent} alt="U-Net total transverse momentum channel showing input, prediction, truth, and residual" />
             <figcaption><strong>U-NET / TOTAL pT CHANNEL</strong><span>Input, prediction, truth, and residual remain side by side. Total pT is the strongest image channel; multiplicity and charged pT remain harder.</span></figcaption>
           </figure>
         </div>

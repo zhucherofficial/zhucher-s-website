@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { AssetImage } from '../components/AssetImage'
+import { ZoomableImage } from '../components/ZoomableImage'
 import { EvidenceGallery } from '../components/EvidenceGallery'
 import { TargetCursor } from '../components/TargetCursor'
 import { getProjectManifestEntry } from '../data/projectManifest'
@@ -342,10 +343,13 @@ export function ProjectDetailPage() {
 
           <div className="project-case__evidence-surface">
             <figure className="project-case__hero-media" ref={mediaRef}>
-              <AssetImage
+              <ZoomableImage
+                key={project.id}
+                fill
                 priority
                 src={project.image}
                 alt={project.title}
+                caption={project.summary}
                 style={{ objectPosition: project.imagePosition }}
               />
             </figure>

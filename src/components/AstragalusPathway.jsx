@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, Download } from 'lucide-react'
 import { useId, useRef, useState } from 'react'
-import { AssetImage } from './AssetImage'
+import { ZoomableImage } from './ZoomableImage'
 import { EvidenceGallery } from './EvidenceGallery'
 import rawResidue from '../assets/project-media/astragalus/pipeline/study-raw-residue.webp'
 import trametesCulture from '../assets/project-media/astragalus/pipeline/study-trametes-culture.webp'
@@ -130,7 +130,7 @@ function Step({ number, title, children }) {
 function ProcessPhoto({ src, alt, children, className = '' }) {
   return (
     <div className={`astragalus-pathway__photo ${className}`}>
-      <AssetImage src={src} alt={alt} />
+      <ZoomableImage src={src} alt={alt} />
       {children ? <p>{children}</p> : null}
     </div>
   )
@@ -178,7 +178,7 @@ function EnglishPathway() {
             <ul className="astragalus-pathway__fungi">
               {fungalCultures.map((culture) => (
                 <li key={culture.genus}>
-                  <AssetImage src={culture.src} alt={`${culture.genus} ${culture.species} culture plate from the project presentation`} />
+                  <ZoomableImage src={culture.src} alt={`${culture.genus} ${culture.species} culture plate from the project presentation`} />
                   <i>{culture.genus}<br />{culture.species}</i>
                 </li>
               ))}
@@ -214,7 +214,7 @@ function EnglishPathway() {
               <ul>
                 {feedCultures.map((culture) => (
                   <li key={culture.name}>
-                    <AssetImage src={culture.src} alt={`${culture.name} culture plate`} />
+                    <ZoomableImage src={culture.src} alt={`${culture.name} culture plate`} />
                     <i><abbr title={culture.name}>{culture.short}</abbr></i>
                   </li>
                 ))}
@@ -227,7 +227,7 @@ function EnglishPathway() {
             <ul className="astragalus-pathway__feed-groups">
               {feedGroups.map((group) => (
                 <li key={group.name}>
-                  <AssetImage src={group.src} alt={`${group.name} group fermented feed sample from the pipeline presentation`} />
+                  <ZoomableImage src={group.src} alt={`${group.name} group fermented feed sample from the pipeline presentation`} />
                   <span>{group.name}<small>group</small></span>
                 </li>
               ))}

@@ -28,7 +28,7 @@ import {
   tensionTrials,
 } from '../data/spaghettiBridgeData'
 import './SpaghettiBridgeAnalysis.css'
-import { AssetImage } from './AssetImage'
+import { ZoomableImage } from './ZoomableImage'
 
 const PAPER = '#F0EFEB'
 const INK = '#1C1C1A'
@@ -576,11 +576,11 @@ export function SpaghettiBridgeAnalysis() {
 
         <div className="spaghetti-analysis__model-figures">
           <figure>
-            <AssetImage src={iteration05Model} alt="Iteration 05 three-dimensional bowstring-Pratt bridge model at the 50 kg load case" />
+            <ZoomableImage src={iteration05Model} alt="Iteration 05 three-dimensional bowstring-Pratt bridge model at the 50 kg load case" />
             <figcaption><strong>ITERATION 05 / RECOMMENDED BUILD</strong><span>67.21 kg conservative modeled capacity, 248.68 g estimated mass, 3.48 mm predicted deflection at 50 kg.</span></figcaption>
           </figure>
           <figure>
-            <AssetImage src={iteration07Model} alt="Iteration 07 revised three-dimensional bridge model with load rails and full-span ties" />
+            <ZoomableImage src={iteration07Model} alt="Iteration 07 revised three-dimensional bridge model with load rails and full-span ties" />
             <figcaption><strong>ITERATION 07 / AS-BUILT GEOMETRY</strong><span>We removed 15 bracing members, then added two 10-strand loading rails and two 3-strand full-span bottom ties.</span></figcaption>
           </figure>
         </div>
@@ -593,11 +593,11 @@ export function SpaghettiBridgeAnalysis() {
 
         <div className="spaghetti-analysis__assessment-grid">
           <figure>
-            <AssetImage src={iteration07Stability} alt="Stability diagnostic showing a representative zero-energy lateral mechanism and rank deficiency of seven" />
+            <ZoomableImage src={iteration07Stability} alt="Stability diagnostic showing a representative zero-energy lateral mechanism and rank deficiency of seven" />
             <figcaption><strong>UNRESTRAINED MODEL / FAIL</strong><span>52 free degrees of freedom, stiffness rank 45, rank deficiency 7.</span></figcaption>
           </figure>
           <figure>
-            <AssetImage src={iteration07Response} alt="Planar-restraint proxy response under a 50 kg asymmetric center load" />
+            <ZoomableImage src={iteration07Response} alt="Planar-restraint proxy response under a 50 kg asymmetric center load" />
             <figcaption><strong>PLANAR PROXY / CONDITIONAL</strong><span>65.48 kg capacity only with lateral restraint and full intermediate bonds on the bottom ties.</span></figcaption>
           </figure>
         </div>
@@ -614,10 +614,10 @@ export function SpaghettiBridgeAnalysis() {
         </SectionHeading>
 
         <div className="spaghetti-analysis__build-grid">
-          <figure><AssetImage src={sideTrussLeft} alt="First pasta side truss curing on a paper-covered workbench" /><figcaption><strong>SIDE A</strong><span>Bundled top chord, thin bottom tie, verticals, and diagonals laid flat.</span></figcaption></figure>
-          <figure><AssetImage src={sideTrussRight} alt="Second pasta side truss beside a ruler and scissors during fabrication" /><figcaption><strong>SIDE B</strong><span>The ruler kept station spacing visible while joints cured.</span></figcaption></figure>
-          <figure><AssetImage src={pairedSideTrusses} alt="Two completed pasta side trusses placed together before final assembly" /><figcaption><strong>PAIRING</strong><span>Both load paths were checked together before the deck joined them.</span></figcaption></figure>
-          <figure className="spaghetti-analysis__build-wide"><AssetImage src={assembledBridge} alt="Assembled yellow pasta bridge on the team workbench" /><figcaption><strong>ASSEMBLY</strong><span>The bowstring-Pratt form, center platform, road deck, and paired side planes are visible in the final workbench build.</span></figcaption></figure>
+          <figure><ZoomableImage src={sideTrussLeft} alt="First pasta side truss curing on a paper-covered workbench" /><figcaption><strong>SIDE A</strong><span>Bundled top chord, thin bottom tie, verticals, and diagonals laid flat.</span></figcaption></figure>
+          <figure><ZoomableImage src={sideTrussRight} alt="Second pasta side truss beside a ruler and scissors during fabrication" /><figcaption><strong>SIDE B</strong><span>The ruler kept station spacing visible while joints cured.</span></figcaption></figure>
+          <figure><ZoomableImage src={pairedSideTrusses} alt="Two completed pasta side trusses placed together before final assembly" /><figcaption><strong>PAIRING</strong><span>Both load paths were checked together before the deck joined them.</span></figcaption></figure>
+          <figure className="spaghetti-analysis__build-wide"><ZoomableImage src={assembledBridge} alt="Assembled yellow pasta bridge on the team workbench" /><figcaption><strong>ASSEMBLY</strong><span>The bowstring-Pratt form, center platform, road deck, and paired side planes are visible in the final workbench build.</span></figcaption></figure>
         </div>
       </section>
 
@@ -628,11 +628,11 @@ export function SpaghettiBridgeAnalysis() {
 
         <div className="spaghetti-analysis__contest-grid">
           <figure className="spaghetti-analysis__team-photo">
-            <AssetImage src={ezTeamFinal} alt="Four members of team EZ holding their completed pasta bridge after the contest" />
+            <ZoomableImage src={ezTeamFinal} alt="Four members of team EZ holding their completed pasta bridge after the contest" />
             <figcaption><strong>TEAM EZ / FINAL BRIDGE</strong><span>Four builders, one bridge, and a result earned on the competition floor.</span></figcaption>
           </figure>
           <figure className="spaghetti-analysis__leaderboard">
-            <AssetImage src={contestLeaderboard} alt="Competition leaderboard showing team EZ with a score of 16.000" />
+            <ZoomableImage src={contestLeaderboard} alt="Competition leaderboard showing team EZ with a score of 16.000" />
             <figcaption>
               <div><strong>{contestResult.loadKg.toFixed(3)} kg</strong><span>supported load</span></div>
               <div><strong>{contestResult.rank} / {contestResult.fieldSize}</strong><span>final rank</span></div>

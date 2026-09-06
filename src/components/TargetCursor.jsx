@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef } from 'react'
 import { gsap } from 'gsap'
 import './TargetCursor.css'
 
+// Preserve pointer position when a top-layer viewer mounts its own cursor.
+let lastPointerPosition = null
+
 const getContainingBlock = (element) => {
   let node = element?.parentElement
 
@@ -94,7 +97,7 @@ export function TargetCursor({
     let currentLeaveHandler = null
     let resumeTimeout = null
     let pointerFrame = 0
-    const pointerRef = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+    const pointerRef = { ...(lastPointerPosition || { x: window.innerWidth / 2, y: window.innerHeight / 2 }) }
     const cursorQuickX = gsap.quickTo(cursor, 'x', { duration: 0.12, ease: 'power3.out' })
     const cursorQuickY = gsap.quickTo(cursor, 'y', { duration: 0.12, ease: 'power3.out' })
 
@@ -118,8 +121,8 @@ export function TargetCursor({
     gsap.set(cursor, {
       xPercent: -50,
       yPercent: -50,
-      x: window.innerWidth / 2 - initialOffset.x,
-      y: window.innerHeight / 2 - initialOffset.y,
+      x: pointerRef.x - initialOffset.x,
+      y: pointerRef.y - initialOffset.y,
       rotation: 0,
       scale: 1,
     })
@@ -322,6 +325,7 @@ export function TargetCursor({
     const moveHandler = (event) => {
       pointerRef.x = event.clientX
       pointerRef.y = event.clientY
+      lastPointerPosition = { x: event.clientX, y: event.clientY }
 
       if (!pointerFrame) {
         pointerFrame = window.requestAnimationFrame(applyPointerMove)
@@ -412,7 +416,7 @@ export function TargetCursor({
       resetTicker()
       spinTimelineRef.current?.kill()
       gsap.killTweensOf([cursor, dot, activeStrengthRef, ...(cornersRef.current ?? [])])
-      document.body.style.cursor = originalCursor
+      if (hideDefaultCursor) document.body.style.cursor = originalCursor
 
       targetCornerPositionsRef.current = null
       activeStrengthRef.current = 0
