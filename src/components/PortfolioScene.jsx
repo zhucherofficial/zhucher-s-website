@@ -30,6 +30,7 @@ gsap.registerPlugin(CustomEase)
 // that pressure curve so each line has a bit of muscle behind it.
 const PEN_STROKE = CustomEase.create('penStroke', 'M0,0 C0.08,0.28 0.2,0.86 0.42,0.94 0.62,1.01 0.8,1 1,1')
 const PEN_FLICK = CustomEase.create('penFlick', 'M0,0 C0.12,0.42 0.28,0.98 0.55,1.02 0.74,1.04 0.88,1 1,1')
+const POWER_ON_DURATION = 1100
 
 // Deterministic jitter, keyed off an index, so the "hand wobble" is stable between
 // renders instead of re-rolling on every mount.
@@ -672,6 +673,7 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
   const blogCloseRef = useRef(null)
   const previousViewRef = useRef(state.view)
   const transitionTimelineRef = useRef(null)
+  const parallaxStateRef = useRef({ currentX: 0, currentY: 0, targetX: 0, targetY: 0 })
 
   const openSiteCredit = useCallback(() => setShowSiteCredit(true), [])
   const closeSiteCredit = useCallback(() => setShowSiteCredit(false), [])
@@ -888,7 +890,7 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
   useEffect(() => {
     const stage = stageRef.current
     const scene = sceneRef.current
-    const parallaxViews = [HOME_STATES.DRAWING, HOME_STATES.GATE, HOME_STATES.MAIN]
+    const parallaxViews = [HOME_STATES.DRAWING, HOME_STATES.GATE, HOME_STATES.POWERING, HOME_STATES.MAIN]
     if (!stage || !scene || !parallaxViews.includes(state.view) || transitioning) return undefined
 
     const canParallax = window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -897,16 +899,13 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
 
     const scribbles = scene.querySelector('.portfolio-scene__scribbles')
     const rings = scene.querySelector('.portfolio-scene__rings')
-    const mainParallax = state.view === HOME_STATES.MAIN
+    const mainParallax = [HOME_STATES.POWERING, HOME_STATES.MAIN].includes(state.view)
     const stageDepth = mainParallax ? { x: 64, y: 38 } : { x: 32, y: 19 }
     const ringDepth = mainParallax ? { x: -34, y: -22 } : { x: -18, y: -11 }
     const scribbleDepth = mainParallax ? { x: -20, y: -12 } : { x: -10, y: -6 }
 
     let frame = 0
-    let currentX = 0
-    let currentY = 0
-    let targetX = 0
-    let targetY = 0
+    let { currentX, currentY, targetX, targetY } = parallaxStateRef.current
     let velocityX = 0
     let velocityY = 0
 
@@ -915,6 +914,8 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
       velocityY = (velocityY + (targetY - currentY) * 0.032) * 0.86
       currentX += velocityX
       currentY += velocityY
+      parallaxStateRef.current.currentX = currentX
+      parallaxStateRef.current.currentY = currentY
       stage.style.transform = `translate3d(${(currentX * stageDepth.x).toFixed(2)}px, ${(currentY * stageDepth.y).toFixed(2)}px, 0)`
       if (rings) {
         rings.style.transform = `translate3d(${(currentX * ringDepth.x).toFixed(2)}px, ${(currentY * ringDepth.y).toFixed(2)}px, 0) scale(1.04)`
@@ -942,32 +943,34 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
     const handlePointerMove = (event) => {
       targetX = event.clientX / window.innerWidth * 2 - 1
       targetY = event.clientY / window.innerHeight * 2 - 1
+      parallaxStateRef.current.targetX = targetX
+      parallaxStateRef.current.targetY = targetY
       requestRender()
     }
     const settle = () => {
       targetX = 0
       targetY = 0
+      parallaxStateRef.current.targetX = 0
+      parallaxStateRef.current.targetY = 0
       requestRender()
     }
 
     scene.addEventListener('pointermove', handlePointerMove, { passive: true })
     scene.addEventListener('pointerleave', settle)
     window.addEventListener('blur', settle)
+    requestRender()
 
     return () => {
       scene.removeEventListener('pointermove', handlePointerMove)
       scene.removeEventListener('pointerleave', settle)
       window.removeEventListener('blur', settle)
       if (frame) window.cancelAnimationFrame(frame)
-      stage.style.transform = ''
-      if (rings) rings.style.transform = ''
-      if (scribbles) scribbles.style.transform = ''
     }
   }, [state.view, transitioning])
 
   useEffect(() => {
     if (state.view !== HOME_STATES.POWERING) return undefined
-    const timer = window.setTimeout(() => dispatch({ type: 'POWERED' }), 1450)
+    const timer = window.setTimeout(() => dispatch({ type: 'POWERED' }), POWER_ON_DURATION)
     return () => window.clearTimeout(timer)
   }, [state.view])
 
@@ -1107,7 +1110,7 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
               ref={returnFocusRef}
               className="main-object main-object--guitar"
               type="button"
-              disabled={transitioning || state.view === HOME_STATES.POWERING}
+              disabled={transitioning}
               onClick={() => openScene({ type: 'OPEN_GUITAR' }, '.main-object--guitar', 6)}
             >
               <MainGuitar />
@@ -1119,7 +1122,7 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
             <button
               className="main-object main-object--folder"
               type="button"
-              disabled={transitioning || state.view === HOME_STATES.POWERING}
+              disabled={transitioning}
               onClick={() => openScene({ type: 'OPEN_FOLDER' }, '.main-object--folder', -5)}
             >
               <PhysicsFolderIcon />
@@ -1129,11 +1132,11 @@ export function PortfolioScene({ initialView = null, returnFocusId = null }) {
               className="main-object main-object--tool"
               href="https://tool.zhucher.com"
               aria-label="Open Ken Zhang's tools"
-              aria-disabled={transitioning || state.view === HOME_STATES.POWERING}
-              tabIndex={transitioning || state.view === HOME_STATES.POWERING ? -1 : undefined}
+              aria-disabled={transitioning}
+              tabIndex={transitioning ? -1 : undefined}
               title="Open tools"
               onClick={(event) => {
-                if (transitioning || state.view === HOME_STATES.POWERING) event.preventDefault()
+                if (transitioning) event.preventDefault()
               }}
             >
               <img
